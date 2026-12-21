@@ -1,16 +1,24 @@
-# React + Vite
+# SeriesHub
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+אתר קטלוג סדרות שבניתי ב-React. יש בו כרטיס לכל סדרה, כפתור לשמור סדרה, כפתור שמציג את רשימת הפרקים, וכפתורים לסינון ולמיון.
 
-Currently, two official plugins are available:
+## איך מריצים
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+npm install
+npm run dev
 
-## React Compiler
+אחרי זה פותחים בדפדפן את http://localhost:5173
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## שאלות
 
-## Expanding the ESLint configuration
+### 1. בתקלה #3 הקונסול הראה ש-votes גדל. למה המסך לא השתנה, ומה useState עושה אחרת?
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+votes היה משתנה רגיל, אז כשלחצתי הוא באמת גדל, בגלל זה בקונסול ראיתי 1, 2, 3. אבל React לא יודע שמשהו השתנה, ולכן הוא לא מצייר את המסך מחדש. כש-useState משנים את הערך עם setVotes, React מקבל הודעה, מצייר את הרכיב מחדש ומציג את המספר החדש. בנוסף useState זוכר את הערך בין ציורים, ומשתנה רגיל מתאפס בכל פעם.
+
+### 2. איזה key בחרתם ב-SeriesList, ולמה לא כדאי להשתמש במיקום של הסדרה במערך (index)?
+
+בחרתי key={item.id}, כי לכל סדרה יש id משלה שלא משתנה אף פעם. אם הייתי משתמש ב-index, אז אחרי סינון או מיון הסדרות מחליפות מקום, וכל כרטיס מקבל index אחר. React היה מתבלבל ויכול להעביר את ה-state של כרטיס אחד לכרטיס אחר, למשל סדרה שמורה שהייתה בכרטיס אחד תופיע כשמורה בסדרה אחרת.
+
+### 3. בחלק C3 – למה מיינתם עותק, ומה היה קורה למערך series אם הייתם ממיינים אותו עצמו?
+
+הפקודה sort משנה את המערך המקורי ולא מחזירה מערך חדש. לכן עשיתי עותק עם [...shownSeries] ומיינתי אותו, ככה המערך series נשאר כמו שהיה. אם הייתי ממיין את series עצמו, הסדר המקורי היה נהרס, וכשהייתי מכבה את כפתור המיון הסדרות לא היו חוזרות לסדר המקורי.
